@@ -23,47 +23,17 @@ The application allows users to:
 
 ## 🏗️ Architecture
 
-```text
-                         USER
-                           │
-                           ▼
-                  ┌─────────────────┐
-                  │    Browser      │
-                  │                 │
-                  │ localhost:8082  │
-                  └────────┬────────┘
-                           │
-                           ▼
-                  ┌─────────────────┐
-                  │    Frontend     │
-                  │      Nginx      │
-                  │                 │
-                  │    Port 80      │
-                  └────────┬────────┘
-                           │
-                           │ HTTP API
-                           ▼
-                  ┌─────────────────┐
-                  │     Backend     │
-                  │  Python Flask   │
-                  │                 │
-                  │    Port 5000    │
-                  └────────┬────────┘
-                           │
-                           │ Redis connection
-                           ▼
-                  ┌─────────────────┐
-                  │      Redis      │
-                  │    Database     │
-                  │                 │
-                  │    Port 6379    │
-                  └────────┬────────┘
-                           │
-                           ▼
-                  ┌─────────────────┐
-                  │  Docker Volume  │
-                  │   redis-data    │
-                  └─────────────────┘
+```mermaid
+flowchart TD
+A[User] --> B[Browser Port 8082]
+B --> C[Nginx Frontend]
+C -->|HTTP API| D[Flask Backend]
+D --> E[Redis Database]
+E --> F[Docker Volume]
+G[Docker Compose] -. Manages .-> C
+G -. Manages .-> D
+G -. Manages .-> E
+E --> H[Health Check]
 ```
 
 ---
